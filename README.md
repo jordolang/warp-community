@@ -1,36 +1,145 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Warp Community
 
-## Getting Started
+A modern, community-driven collection of Warp prompts, workflows, notebooks, and examples. Built with Next.js 15, TypeScript, and Tailwind CSS.
 
-First, run the development server:
+## 🚀 Features
 
+- **🔍 Advanced Search & Filtering**: Find exactly what you need with powerful search and filtering capabilities
+- **🌓 Dark/Light Mode**: Seamless theme switching with system preference detection
+- **📱 Responsive Design**: Mobile-first design that works perfectly on all devices
+- **♿ Accessibility**: WCAG compliant with proper ARIA labels and keyboard navigation
+- **⚡ Performance**: Optimized with Next.js 15, loading states, and error boundaries
+- **📚 Documentation**: Integrated Fumadocs for comprehensive project documentation
+- **🎨 Modern UI**: Beautiful interface built with shadcn/ui components
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 15 with TypeScript
+- **Styling**: Tailwind CSS + shadcn/ui components
+- **Icons**: Radix Icons + Hugeicons
+- **Theming**: next-themes for dark/light mode
+- **Notifications**: Sonner for toast notifications
+- **Documentation**: Fumadocs framework
+- **Development**: ESLint + TypeScript for code quality
+
+## 📱 Pages & Features
+
+### Landing Page
+- Hero section with gradient text and call-to-actions
+- Statistics showcase
+- Feature highlights with icons
+- Featured community objects
+- Comprehensive footer with links
+
+### Browse Page
+- Advanced search functionality
+- Type-based filtering (Prompts, Notebooks, Workflows, Folders)
+- Tag-based filtering with popular tag suggestions
+- Pagination with loading states
+- Responsive grid layout
+
+### Object Cards
+- Type-specific icons and colors
+- Author attribution and timestamps
+- Tag display with overflow handling
+- Direct links to Warp Drive
+- Hover effects and animations
+
+### Navigation
+- Responsive navigation with mobile hamburger menu
+- Theme toggle with smooth transitions
+- Active page indicators
+- Accessible keyboard navigation
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd warp-community
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Run the development server:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-## Learn More
+### Development Commands
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run dev          # Start development server
+npm run build        # Build for production
+npm run start        # Start production server
+npm run lint         # Run ESLint
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🏗️ Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+warp-community/
+├── src/
+│   ├── app/                    # Next.js 15 app router
+│   │   ├── about/             # About page
+│   │   ├── browse/            # Browse collection page
+│   │   ├── submit/            # Submit contributions page
+│   │   ├── layout.tsx         # Root layout with providers
+│   │   └── page.tsx           # Landing page
+│   ├── components/            # Reusable UI components
+│   │   ├── ui/                # shadcn/ui components
+│   │   ├── error-boundary.tsx # Error boundary component
+│   │   ├── filter-tabs.tsx    # Advanced filtering component
+│   │   ├── navigation.tsx     # Responsive navigation
+│   │   ├── search-bar.tsx     # Enhanced search component
+│   │   ├── theme-provider.tsx # Theme context provider
+│   │   ├── theme-toggle.tsx   # Dark/light mode toggle
+│   │   └── warp-card.tsx      # Warp Drive object card
+│   ├── lib/
+│   │   └── utils.ts           # Utility functions
+│   └── types/
+│       └── index.ts           # TypeScript type definitions
+├── content/docs/              # Fumadocs documentation
+│   ├── index.mdx             # Documentation home
+│   └── contributing.mdx      # Contribution guidelines
+├── public/examples/           # Example YAML files
+│   ├── git-enhanced-status.yml
+│   └── database-backup.yml
+└── package.json
+```
 
-## Deploy on Vercel
+## 🤝 Contributing
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+We welcome contributions from the community! Please see our [Contributing Guidelines](./content/docs/contributing.mdx) for details on:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Submitting Warp Drive objects
+- Code contributions
+- Documentation improvements
+- Bug reports and feature requests
+
+## 📝 License
+
+This project is licensed under the MIT License.
+
+## 🙏 Acknowledgments
+
+- Built with [Next.js](https://nextjs.org/)
+- UI components from [shadcn/ui](https://ui.shadcn.com/)
+- Icons from [Radix Icons](https://icons.radix-ui.com/) and [Hugeicons](https://hugeicons.com/)
+- Documentation powered by [Fumadocs](https://fumadocs.vercel.app/)
+- Inspired by the [Warp](https://warp.dev) terminal and community
+
+---
+
+**Note**: This project is not officially affiliated with Warp but is built with ❤️ by the community to enhance the Warp ecosystem.

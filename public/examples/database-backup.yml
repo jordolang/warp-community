@@ -1,0 +1,67 @@
+name: Database Backup Automation
+command: |-
+  # Create backup directory if it doesn't exist
+  mkdir -p ./backups
+  
+  # Generate timestamp for backup file
+  TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+  
+  # Backup database with compression
+  case "{{database_type}}" in
+    "postgresql")
+      PGPASSWORD="{{password}}" pg_dump -h "{{host}}" -p "{{port}}" -U "{{username}}" "{{database}}" | gzip > "./backups/{{database}}_${TIMESTAMP}.sql.gz"
+      ;;
+    "mysql")
+      mysqldump -h "{{host}}" -P "{{port}}" -u "{{username}}" -p"{{password}}" "{{database}}" | gzip > "./backups/{{database}}_${TIMESTAMP}.sql.gz"
+      ;;
+    *)
+      echo "Unsupported database type. Use 'postgresql' or 'mysql'"
+      exit 1
+      ;;
+  esac
+  
+  # Verify backup was created
+  if [ -f "./backups/{{database}}_${TIMESTAMP}.sql.gz" ]; then
+    echo "✓ Backup created successfully: {{database}}_${TIMESTAMP}.sql.gz"
+    ls -lh "./backups/{{database}}_${TIMESTAMP}.sql.gz"
+  else
+    echo "✗ Backup failed"
+    exit 1
+  fi
+  
+  # Optional: Clean up old backups (keep last 7 days)
+  find ./backups -name "{{database}}_*.sql.gz" -mtime +7 -delete
+  echo "✓ Cleaned up backups older than 7 days"
+tags:
+  - database
+  - backup
+  - automation
+  - postgresql
+  - mysql
+  - devops
+description: Automated database backup script with compression and cleanup. Supports PostgreSQL and MySQL databases with configurable retention policy.
+arguments:
+  - name: database_type
+    description: Type of database (postgresql or mysql)
+    default_value: postgresql
+  - name: host
+    description: Database host address
+    default_value: localhost
+  - name: port
+    description: Database port number
+    default_value: "5432"
+  - name: username
+    description: Database username
+    default_value: ~
+  - name: password
+    description: Database password (consider using environment variables)
+    default_value: ~
+  - name: database
+    description: Database name to backup
+    default_value: ~
+shells:
+  - bash
+  - zsh
+source_url: https://www.postgresql.org/docs/current/backup.html
+author: Sarah Wilson
+author_url: https://github.com/sarahwilson

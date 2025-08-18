@@ -1,0 +1,185 @@
+---
+title: Contributing to Warp Community
+description: Learn how to contribute your own Warp Drive objects to the community collection
+---
+
+# Contributing to Warp Community
+
+We welcome contributions from developers at all levels! This guide will help you share your Warp Drive objects with the community.
+
+## What Can You Contribute?
+
+### 🤖 AI Prompts
+Share your favorite AI prompts for:
+- Code generation and refactoring
+- Debugging and troubleshooting
+- Documentation writing
+- Code reviews and analysis
+- Learning and explanations
+
+### ⚙️ Workflows
+Contribute command sequences and scripts for:
+- Development automation
+- System administration
+- Database operations
+- Deployment processes
+- File manipulation
+- Git operations
+
+### 📓 Notebooks
+Create interactive guides for:
+- Setup and configuration tutorials
+- Step-by-step processes
+- Troubleshooting guides
+- Best practices documentation
+- Learning materials
+
+### 📁 Folders
+Organize related objects into:
+- Technology-specific collections
+- Project-based groupings
+- Skill level categories
+- Use case scenarios
+
+## Contribution Guidelines
+
+### Quality Standards
+
+1. **Clear Naming**: Use descriptive, searchable names
+2. **Detailed Descriptions**: Explain what the object does and when to use it
+3. **Proper Tags**: Add relevant, specific tags for discoverability
+4. **Test Your Code**: Ensure workflows and commands work as expected
+5. **Add Context**: Include source URLs, references, or inspiration credits
+
+### Content Requirements
+
+#### For Workflows
+- Provide clear argument descriptions
+- Specify compatible shells (bash, zsh, fish, etc.)
+- Include error handling where appropriate
+- Add usage examples in the description
+
+#### For Notebooks
+- Use clear section headers
+- Include runnable code blocks
+- Provide explanations for complex steps
+- Add troubleshooting sections where relevant
+
+#### For AI Prompts
+- Provide context about the intended use case
+- Include example inputs/outputs when possible
+- Specify any model recommendations
+- Add tips for customization
+
+### Tagging Best Practices
+
+Use specific, searchable tags:
+
+**Good tags**: `git`, `docker`, `postgresql`, `deployment`, `backup`, `debugging`
+**Avoid generic tags**: `useful`, `important`, `misc`, `tools`
+
+**Technology tags**: `javascript`, `python`, `kubernetes`, `aws`, `redis`
+**Purpose tags**: `automation`, `monitoring`, `testing`, `documentation`
+**Difficulty tags**: `beginner`, `intermediate`, `advanced`
+
+## How to Submit
+
+### Using the Web Interface
+
+1. Visit the [Submit page](/submit)
+2. Choose your object type
+3. Fill in all required fields
+4. Preview your submission
+5. Submit for community review
+
+### Direct Contribution
+
+For advanced users, you can contribute directly via:
+- GitHub pull requests
+- YAML file submissions
+- Batch imports
+
+## Review Process
+
+All submissions go through a community review process:
+
+1. **Automated Checks**: Syntax validation and basic requirements
+2. **Community Review**: Other users can test and provide feedback
+3. **Moderation**: Our team ensures quality and appropriateness
+4. **Publication**: Approved objects are added to the collection
+
+## Community Standards
+
+### Be Respectful
+- Use inclusive language
+- Respect different skill levels
+- Provide constructive feedback
+- Help others learn and grow
+
+### Be Accurate
+- Test your contributions thoroughly
+- Update objects when you discover improvements
+- Acknowledge sources and inspiration
+- Correct errors promptly
+
+### Be Collaborative
+- Respond to feedback positively
+- Suggest improvements to others' work
+- Share knowledge and expertise
+- Build on existing work when appropriate
+
+## Recognition
+
+Contributors are recognized through:
+- Author attribution on all objects
+- Contributor profiles and statistics
+- Featured contributor highlights
+- Community badges and achievements
+
+## Getting Help
+
+Need help with your contribution?
+
+- **Discord**: Join our community chat for real-time help
+- **GitHub Issues**: Report problems or request features
+- **Documentation**: Check our detailed guides and examples
+- **Community**: Ask questions in our discussion forums
+
+## Examples
+
+### Well-Formatted Workflow Example
+
+```yaml
+name: Git Commit with Conventional Format
+command: |-
+  git add .
+  git commit -m "{{type}}({{scope}}): {{description}}"
+tags:
+  - git
+  - conventional-commits
+  - version-control
+description: Create a git commit using conventional commit format for better changelog generation
+arguments:
+  - name: type
+    description: Type of change (feat, fix, docs, style, refactor, test, chore)
+  - name: scope
+    description: Optional scope of the change (e.g., component, module)
+  - name: description
+    description: Short description of the change
+```
+
+### Quality Checklist
+
+Before submitting, ensure your contribution has:
+
+- [ ] Clear, descriptive name
+- [ ] Comprehensive description
+- [ ] Relevant, specific tags
+- [ ] Tested functionality
+- [ ] Proper attribution
+- [ ] Appropriate difficulty level
+- [ ] Good documentation
+
+---
+
+Ready to contribute? [Submit your work →](/submit)

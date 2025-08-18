@@ -1,0 +1,54 @@
+name: Git Status with Enhanced Output
+command: |-
+  git status --porcelain=v1 --branch --show-stash | awk '
+  BEGIN { 
+    staged=0; modified=0; untracked=0; stash=0; 
+    print "\033[1;36m=== Git Repository Status ===\033[0m"
+  }
+  /^##/ { 
+    gsub(/^## /, "", $0)
+    if ($0 ~ /\[.*\]/) {
+      split($0, parts, " [")
+      branch = parts[1]
+      ahead_behind = parts[2]
+      gsub(/\]/, "", ahead_behind)
+      print "\033[1;32mBranch:\033[0m " branch
+      if (ahead_behind ~ /ahead/) {
+        match(ahead_behind, /ahead ([0-9]+)/, arr)
+        print "\033[1;33mAhead:\033[0m " arr[1] " commits"
+      }
+      if (ahead_behind ~ /behind/) {
+        match(ahead_behind, /behind ([0-9]+)/, arr)
+        print "\033[1;31mBehind:\033[0m " arr[1] " commits"
+      }
+    } else {
+      print "\033[1;32mBranch:\033[0m " $0
+    }
+  }
+  /^[AMDR]. / { staged++ }
+  /^.[MD] / { modified++ }
+  /^\?\? / { untracked++ }
+  /^stash / { stash++ }
+  END {
+    print "\033[1;36m=== Changes Summary ===\033[0m"
+    if (staged > 0) print "\033[1;32mStaged:\033[0m " staged " files"
+    if (modified > 0) print "\033[1;33mModified:\033[0m " modified " files"
+    if (untracked > 0) print "\033[1;31mUntracked:\033[0m " untracked " files"
+    if (stash > 0) print "\033[1;35mStashed:\033[0m " stash " changes"
+    if (staged == 0 && modified == 0 && untracked == 0) {
+      print "\033[1;32m✓ Working directory clean\033[0m"
+    }
+  }'
+tags:
+  - git
+  - version-control
+  - development
+  - status
+description: Enhanced git status command that shows detailed information about your repository state, including stash count and ahead/behind status with colored output
+arguments: []
+shells:
+  - zsh
+  - bash
+source_url: https://stackoverflow.com/questions/3921409/how-to-know-if-there-are-any-uncommitted-changes-in-git
+author: John Doe
+author_url: https://github.com/johndoe
