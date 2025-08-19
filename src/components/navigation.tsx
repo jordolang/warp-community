@@ -14,6 +14,7 @@ const navigationItems = [
   { href: "/browse", label: "Browse" },
   { href: "/submit", label: "Submit" },
   { href: "/about", label: "About" },
+  { href: "/docs", label: "Docs" },
 ]
 
 export function Navigation({ className }: NavigationProps) {
