@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
-import { DocsPage, DocsBody, DocsDescription, DocsTitle } from 'fumadocs-ui/page';
 import Link from 'next/link';
 
 export default function Page() {
   return (
-    <DocsPage>
-      <DocsTitle>Welcome to Warp Community</DocsTitle>
-      <DocsDescription>A community-driven collection of Warp Drive objects</DocsDescription>
-      <DocsBody>
-        <div className="prose max-w-none">
+    <div className="max-w-none">
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold tracking-tight mb-4">Welcome to Warp Community</h1>
+        <p className="text-xl text-muted-foreground">A community-driven collection of Warp Drive objects</p>
+      </div>
+      
+      <div className="prose prose-slate dark:prose-invert max-w-none">
           <h1>Welcome to Warp Community</h1>
           
           <p>
@@ -73,8 +74,7 @@ export default function Page() {
 
           <p>Ready to supercharge your terminal? <Link href="/browse">Start exploring →</Link></p>
         </div>
-      </DocsBody>
-    </DocsPage>
+    </div>
   );
 }
 

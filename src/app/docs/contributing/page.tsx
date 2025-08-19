@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
-import { DocsPage, DocsBody, DocsDescription, DocsTitle } from 'fumadocs-ui/page';
 import Link from 'next/link';
 
 export default function Page() {
   return (
-    <DocsPage>
-      <DocsTitle>Contributing to Warp Community</DocsTitle>
-      <DocsDescription>Learn how to contribute your own Warp Drive objects to the community collection</DocsDescription>
-      <DocsBody>
-        <div className="prose max-w-none">
+    <div className="max-w-none">
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold tracking-tight mb-4">Contributing Guidelines</h1>
+        <p className="text-xl text-muted-foreground">Learn how to contribute to the Warp Community</p>
+      </div>
+      
+      <div className="prose prose-slate dark:prose-invert max-w-none">
           <h1>Contributing to Warp Community</h1>
           
           <p>
@@ -125,8 +126,7 @@ arguments:
 
           <p>Ready to contribute? <Link href="/submit">Submit your work →</Link></p>
         </div>
-      </DocsBody>
-    </DocsPage>
+    </div>
   );
 }
 

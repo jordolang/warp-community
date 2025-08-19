@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
-import { DocsPage, DocsBody, DocsDescription, DocsTitle } from 'fumadocs-ui/page';
 import Link from 'next/link';
 
 export default function Page() {
   return (
-    <DocsPage>
-      <DocsTitle>API Documentation</DocsTitle>
-      <DocsDescription>Technical documentation for components and data types</DocsDescription>
-      <DocsBody>
-        <div className="prose max-w-none">
+    <div className="max-w-none">
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold tracking-tight mb-4">API Reference</h1>
+        <p className="text-xl text-muted-foreground">Complete API documentation for Warp Community</p>
+      </div>
+      
+      <div className="prose prose-slate dark:prose-invert max-w-none">
           <h1>API Documentation</h1>
           
           <p>
@@ -217,8 +218,7 @@ const [isLoading, setIsLoading] = useState(false);`}</code></pre>
 
           <p>For more information, see the <Link href="/docs/contributing">Contributing Guidelines</Link> or <Link href="/docs">main documentation</Link>.</p>
         </div>
-      </DocsBody>
-    </DocsPage>
+    </div>
   );
 }
 
