@@ -1,11 +1,13 @@
 "use client"
 
 import * as React from "react"
+import { useSearchParams } from 'next/navigation'
+import { Suspense } from "react"
 import { SearchBar } from "@/components/search-bar"
 import { FilterTabs } from "@/components/filter-tabs"
 import { WarpCard } from "@/components/warp-card"
 import { Button } from "@/components/ui/button"
-import { AnyWarpDriveObject, WarpDriveObjectType, SearchFilters } from "@/types"
+import { AnyWarpDriveObject, SearchFilters } from "@/types"
 import { Skeleton } from "@/components/ui/skeleton"
 
 // Extended sample data for demo
@@ -153,7 +155,9 @@ function LoadingSkeleton() {
   )
 }
 
-export default function BrowsePage() {
+function BrowsePageContent() {
+  const searchParams = useSearchParams()
+  
   const [filters, setFilters] = React.useState<SearchFilters>({
     query: "",
     types: [],
@@ -173,6 +177,19 @@ export default function BrowsePage() {
   const totalPages = Math.ceil(filteredItems.length / itemsPerPage)
   const startIndex = (currentPage - 1) * itemsPerPage
   const paginatedItems = filteredItems.slice(startIndex, startIndex + itemsPerPage)
+
+  // Initialize filters from URL parameters on mount
+  React.useEffect(() => {
+    const query = searchParams.get('q') || ''
+    const type = searchParams.get('type')
+    const tags = searchParams.get('tags')
+    
+    setFilters({
+      query,
+      types: type ? [type as "workflow" | "notebook" | "prompt" | "folder"] : [],
+      tags: tags ? tags.split(',') : [],
+    })
+  }, [searchParams])
 
   // Simulate loading when filters change
   React.useEffect(() => {
@@ -230,7 +247,7 @@ export default function BrowsePage() {
               <>
                 Showing {startIndex + 1}-{Math.min(startIndex + itemsPerPage, filteredItems.length)} of {filteredItems.length} results
                 {filters.query && (
-                  <span> for "{filters.query}"</span>
+                  <span> for &ldquo;{filters.query}&rdquo;</span>
                 )}
               </>
             )}
@@ -304,5 +321,13 @@ export default function BrowsePage() {
         )}
       </div>
     </div>
+  )
+}
+
+export default function BrowsePage() {
+  return (
+    <Suspense fallback={<LoadingSkeleton />}>
+      <BrowsePageContent />
+    </Suspense>
   )
 }

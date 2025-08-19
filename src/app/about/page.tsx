@@ -1,4 +1,4 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 
@@ -47,7 +47,7 @@ export default function AboutPage() {
             <CardContent>
               <p className="text-muted-foreground">
                 Warp Community is open source and welcomes contributions from everyone. 
-                Whether you're sharing a workflow or improving the platform itself, 
+                Whether you&apos;re sharing a workflow or improving the platform itself,
                 your contributions make a difference.
               </p>
             </CardContent>

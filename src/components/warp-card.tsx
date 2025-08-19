@@ -9,7 +9,7 @@ import {
   FileTextIcon, 
   CodeIcon, 
   GearIcon, 
-  FolderIcon,
+  ArchiveIcon,
   ExternalLinkIcon,
   PersonIcon
 } from "@radix-ui/react-icons"
@@ -25,7 +25,7 @@ const getTypeIcon = (type: WarpDriveObjectType) => {
     case 'workflow':
       return <GearIcon className="h-4 w-4" />
     case 'folder':
-      return <FolderIcon className="h-4 w-4" />
+      return <ArchiveIcon className="h-4 w-4" />
     default:
       return <FileTextIcon className="h-4 w-4" />
   }

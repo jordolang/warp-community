@@ -1,3 +1,5 @@
+"use client"
+
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -14,7 +16,7 @@ import {
   DiscordLogoIcon
 } from "@radix-ui/react-icons";
 import { AnyWarpDriveObject } from "@/types";
-import React from "react";
+import { useState } from "react";
 
 // Sample data - will be replaced with real data later
 const featuredItems: AnyWarpDriveObject[] = [
@@ -93,11 +95,16 @@ const features = [
 ];
 
 export default function Home() {
-  const [searchQuery, setSearchQuery] = React.useState("");
+  const [searchQuery, setSearchQuery] = useState("");
 
   const handleSearchSubmit = (query: string) => {
-    // TODO: Implement search navigation
-    console.log("Searching for:", query);
+    if (query.trim()) {
+      // Navigate to browse page with search query as URL parameter
+      window.location.href = `/browse?q=${encodeURIComponent(query.trim())}`;
+    } else {
+      // If empty query, just navigate to browse page
+      window.location.href = '/browse';
+    }
   };
 
   return (

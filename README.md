@@ -61,7 +61,7 @@ A modern, community-driven collection of Warp prompts, workflows, notebooks, and
 
 1. Clone the repository:
 ```bash
-git clone <repository-url>
+git clone https://github.com/jordolang/warp-community.git
 cd warp-community
 ```
 
@@ -70,21 +70,68 @@ cd warp-community
 npm install
 ```
 
-3. Run the development server:
+3. Set up environment variables:
+```bash
+cp .env.example .env.local
+# Edit .env.local with your configuration
+```
+
+4. Run the development server:
 ```bash
 npm run dev
 ```
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser
+5. Open [http://localhost:3000](http://localhost:3000) in your browser
 
 ### Development Commands
 
 ```bash
-npm run dev          # Start development server
+npm run dev          # Start development server with Turbopack
 npm run build        # Build for production
 npm run start        # Start production server
 npm run lint         # Run ESLint
 ```
+
+## 🚀 Deployment
+
+### Deploy to Vercel
+
+1. **One-Click Deploy**:
+   [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/jordolang/warp-community)
+
+2. **Manual Deployment**:
+   ```bash
+   # Install Vercel CLI
+   npm i -g vercel
+   
+   # Login to Vercel
+   vercel login
+   
+   # Deploy
+   vercel --prod
+   ```
+
+3. **Environment Variables**:
+   Set these in your Vercel dashboard:
+   ```
+   NODE_ENV=production
+   NEXT_PUBLIC_APP_URL=https://your-domain.vercel.app
+   ```
+
+### Other Platforms
+
+- **Netlify**: Use the build command `npm run build` and publish directory `.next`
+- **Railway**: Connect your GitHub repo and deploy automatically
+- **Docker**: Build with `docker build -t warp-community .`
+
+### Build Optimization
+
+The project is optimized for production with:
+- **Next.js 15** with App Router
+- **Turbopack** for fast development builds
+- **Static generation** for optimal performance
+- **Image optimization** with Next.js Image component
+- **Bundle analysis** with `@next/bundle-analyzer`
 
 ## 🏗️ Project Structure
 

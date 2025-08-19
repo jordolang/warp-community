@@ -166,7 +166,7 @@ export interface ApiSearchResponse {
 export interface AppError {
   code: string;
   message: string;
-  details?: any;
+  details?: unknown;
 }
 
 // Loading States

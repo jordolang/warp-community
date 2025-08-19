@@ -8,7 +8,7 @@ import {
   FileTextIcon, 
   CodeIcon, 
   GearIcon, 
-  FolderIcon,
+  ArchiveIcon,
   Cross2Icon,
   MixerHorizontalIcon
 } from "@radix-ui/react-icons"
@@ -19,7 +19,7 @@ const typeConfig = {
   prompt: { icon: FileTextIcon, label: "Prompts" },
   notebook: { icon: CodeIcon, label: "Notebooks" },
   workflow: { icon: GearIcon, label: "Workflows" },
-  folder: { icon: FolderIcon, label: "Folders" },
+  folder: { icon: ArchiveIcon, label: "Folders" },
 }
 
 export function FilterTabs({
